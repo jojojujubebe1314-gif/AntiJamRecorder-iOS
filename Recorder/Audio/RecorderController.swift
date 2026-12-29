@@ -21,7 +21,7 @@ final class RecorderController: ObservableObject {
     private let queue = DispatchQueue(label: "com.clearvoice.recorder.disk", qos: .userInitiated)
     private let evidenceQueue = DispatchQueue(label: "com.clearvoice.recorder.evidence", qos: .utility)
     private let audio = AVAudioSession.sharedInstance()
-    private var run: RecordingRun?
+    private var run: RecordingHandle?
     private var engine: AVAudioEngine?
     private var pipe: CapturePipe?
     private var route = ""
@@ -77,7 +77,7 @@ final class RecorderController: ObservableObject {
 
         do {
             let root = self.root
-            run = try await onDisk { try RecordingRun(root: root, requested: requested) }
+            run = try await onDisk { try RecordingHandle(root: root, requested: requested) }
             try openInput()
         } catch {
             if run != nil {
@@ -159,7 +159,13 @@ final class RecorderController: ObservableObject {
     private func openInput() throws {
         guard let run, mediaServicesAvailable else { throw PCMFileError.format }
         do {
-            try audio.setCategory(.playAndRecord, mode: .measurement, options: [.allowBluetooth])
+            // Xcode 26 renamed this option. Both SDK names select Bluetooth HFP input.
+            #if compiler(>=6.2)
+            let bluetoothInput: AVAudioSession.CategoryOptions = .allowBluetoothHFP
+            #else
+            let bluetoothInput: AVAudioSession.CategoryOptions = .allowBluetooth
+            #endif
+            try audio.setCategory(.playAndRecord, mode: .measurement, options: bluetoothInput)
             try audio.setActive(true)
             let active = AVAudioEngine()
             let node = active.inputNode
@@ -245,15 +251,18 @@ final class RecorderController: ObservableObject {
 
     private func finish(requested: Date?, reason: String?) {
         guard phase != .finishing, let finishingRun = run else { return }
+        let runID = finishingRun.id
         phase = .finishing
         interruptionAllowsResume = false
         beginBackgroundSave()
         closeInput(deactivate: true, engineAvailable: mediaServicesAvailable)
         let ended = Date()
         queue.async { [weak self] in
-            var session = finishingRun.stop(requested: requested, captureEnded: ended, failureMessage: reason)
+            var (session, problem) = finishingRun.withRun { run in
+                let session = run.stop(requested: requested, captureEnded: ended, failureMessage: reason)
+                return (session, run.failure)
+            }
             let pending = RecordingRecovery.hasPendingPCM(for: session)
-            var problem = finishingRun.failure
             if pending {
                 do {
                     let report = try RecordingRecovery.inspect(directory: session.directory)
@@ -266,7 +275,7 @@ final class RecorderController: ObservableObject {
             let finished = session
             let failure = problem
             DispatchQueue.main.async {
-                guard let self else { return }
+                guard let self, self.run?.id == runID else { return }
                 self.run = nil
                 self.lastFinished = finished
                 self.elapsed = finished.duration
@@ -392,20 +401,22 @@ final class RecorderController: ObservableObject {
         observers.append(observer)
     }
 
-    private func enqueue(_ visit: @escaping (RecordingRun) -> String?) {
+    private func enqueue(_ visit: @escaping @Sendable (RecordingRun) -> String?) {
         guard let current = run else { return }
+        let runID = current.id
         queue.async { [weak self] in
-            let problem = visit(current) ?? current.failure
-            let elapsed = current.elapsed
+            let (problem, elapsed) = current.withRun { run in
+                (visit(run) ?? run.failure, run.elapsed)
+            }
             DispatchQueue.main.async {
-                guard let self, self.run === current, self.phase != .finishing else { return }
+                guard let self, self.run?.id == runID, self.phase != .finishing else { return }
                 self.elapsed = max(self.elapsed, elapsed)
                 if let problem { self.finish(requested: nil, reason: problem) }
             }
         }
     }
 
-    private func onDisk<T>(_ work: @escaping () throws -> T) async throws -> T {
+    private func onDisk<T: Sendable>(_ work: @escaping @Sendable () throws -> T) async throws -> T {
         try await withCheckedThrowingContinuation { continuation in
             queue.async { continuation.resume(with: Result(catching: work)) }
         }

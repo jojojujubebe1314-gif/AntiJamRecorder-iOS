@@ -1,4 +1,21 @@
 import Foundation
+import os
+
+struct RecordingHandle: Sendable {
+    let id: UUID
+    private let storage: OSAllocatedUnfairLock<RecordingRun>
+
+    init(root: URL, requested: Date) throws {
+        let run = try RecordingRun(root: root, requested: requested)
+        id = run.session.id
+        storage = OSAllocatedUnfairLock(uncheckedState: run)
+    }
+
+    // The disk queue orders operations. Keep access to the mutable run within the lock.
+    func withRun<Result: Sendable>(_ work: @Sendable (RecordingRun) throws -> Result) rethrows -> Result {
+        try storage.withLock { try work($0) }
+    }
+}
 
 // Accessed only by the recorder's serial storage queue.
 final class RecordingRun {

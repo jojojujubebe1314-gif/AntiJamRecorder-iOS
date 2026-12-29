@@ -8,7 +8,7 @@ final class CapturePipe: @unchecked Sendable {
     private let lock = NSLock()
     private let slots = DispatchSemaphore(value: 12)
     private let queue: DispatchQueue
-    private let run: RecordingRun
+    private let run: RecordingHandle
     private let format: PCMFormat
     private let onProgress: (Float, TimeInterval) -> Void
     private let onFailure: (Error) -> Void
@@ -17,7 +17,7 @@ final class CapturePipe: @unchecked Sendable {
     private var expectedSampleTime: AVAudioFramePosition?
     private var updatedAt: TimeInterval = 0
 
-    init(queue: DispatchQueue, run: RecordingRun, format: PCMFormat,
+    init(queue: DispatchQueue, run: RecordingHandle, format: PCMFormat,
          onProgress: @escaping (Float, TimeInterval) -> Void, onFailure: @escaping (Error) -> Void) {
         self.queue = queue
         self.run = run
@@ -70,13 +70,17 @@ final class CapturePipe: @unchecked Sendable {
         latestInput = ProcessInfo.processInfo.systemUptime
         queue.async {
             defer { self.slots.signal() }
-            guard self.run.failure == nil else { return }
             do {
-                try self.run.append(pcm, format: self.format, precededByGap: gap)
+                let elapsed = try self.run.withRun { run -> TimeInterval? in
+                    guard run.failure == nil else { return nil }
+                    try run.append(pcm, format: self.format, precededByGap: gap)
+                    return run.elapsed
+                }
+                guard let elapsed else { return }
                 let now = ProcessInfo.processInfo.systemUptime
                 if now - self.updatedAt >= 0.075 {
                     self.updatedAt = now
-                    self.onProgress(level, self.run.elapsed)
+                    self.onProgress(level, elapsed)
                 }
             } catch {
                 self.close()
@@ -86,9 +90,12 @@ final class CapturePipe: @unchecked Sendable {
     }
 
     private func reportFailure(_ error: Error) {
-        guard run.failure == nil else { return }
-        run.failCapture(error)
-        onFailure(error)
+        let failed = run.withRun { run in
+            guard run.failure == nil else { return false }
+            run.failCapture(error)
+            return true
+        }
+        if failed { onFailure(error) }
     }
 
     private static func encode(_ buffer: AVAudioPCMBuffer, as format: PCMFormat) -> (Data, Float)? {

@@ -197,7 +197,7 @@ final class AudioRecoveryTests: XCTestCase {
 
     func testFullTapQueueSavesAllAcceptedPacksThenRecordsPartialFailure() throws {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let run = try RecordingRun(root: root, requested: now)
+        let run = try RecordingHandle(root: root, requested: now)
         let wav = try PCMFormat(sampleRate: 48_000, channels: 1)
         let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
         let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4))
@@ -219,7 +219,7 @@ final class AudioRecoveryTests: XCTestCase {
         }
         pipe.close()
         queue.async {
-            let receipt = run.stop(requested: now, captureEnded: now, failureMessage: nil)
+            let receipt = run.withRun { $0.stop(requested: now, captureEnded: now, failureMessage: nil) }
             XCTAssertEqual(receipt.segments.map(\.frames), [48])
             XCTAssertEqual(receipt.state, "partial")
             XCTAssertEqual(receipt.events.filter { $0.kind == "write_failed" }.count, 1)
@@ -229,9 +229,60 @@ final class AudioRecoveryTests: XCTestCase {
         wait(for: [failed, stopped], timeout: 5, enforceOrder: true)
     }
 
+    func testQueuedSamplesStayWithTheirRecordingAcrossStopAndRestart() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let first = try RecordingHandle(root: root, requested: now)
+        let second = try RecordingHandle(root: root, requested: now)
+        XCTAssertNotEqual(first.id, second.id)
+        let wav = try PCMFormat(sampleRate: 48_000, channels: 1)
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4))
+        buffer.frameLength = 4
+        let samples = try XCTUnwrap(buffer.floatChannelData)[0]
+        let queue = DispatchQueue(label: "com.clearvoice.recorder.tap-restart.test")
+        let gate = DispatchSemaphore(value: 0)
+        let firstSaved = expectation(description: "first recording saved")
+        let secondSaved = expectation(description: "second recording saved")
+
+        func enqueueStop(_ run: RecordingHandle, expecting payload: Data, completed: XCTestExpectation) {
+            queue.async {
+                defer { completed.fulfill() }
+                let receipt = run.withRun { $0.stop(requested: now, captureEnded: now, failureMessage: nil) }
+                XCTAssertEqual(receipt.id, run.id)
+                XCTAssertEqual(receipt.state, "complete")
+                XCTAssertEqual(receipt.segments.map(\.frames), [4])
+                if let segment = receipt.segments.first {
+                    XCTAssertEqual(try Data(contentsOf: receipt.url(for: segment)).dropFirst(44), payload)
+                }
+            }
+        }
+
+        let firstPipe = CapturePipe(queue: queue, run: first, format: wav, onProgress: { _, _ in }, onFailure: {
+            XCTFail("Unexpected first capture failure: \($0)")
+        })
+        let secondPipe = CapturePipe(queue: queue, run: second, format: wav, onProgress: { _, _ in }, onFailure: {
+            XCTFail("Unexpected second capture failure: \($0)")
+        })
+
+        queue.async { gate.wait() }
+        for frame in 0..<4 { samples[frame] = 0.25 }
+        firstPipe.receive(buffer, at: AVAudioTime(sampleTime: 0, atRate: 48_000))
+        firstPipe.close()
+        enqueueStop(first, expecting: Data([0, 0x20, 0, 0x20, 0, 0x20, 0, 0x20]), completed: firstSaved)
+
+        for frame in 0..<4 { samples[frame] = -0.25 }
+        firstPipe.receive(buffer, at: AVAudioTime(sampleTime: 4, atRate: 48_000))
+        secondPipe.receive(buffer, at: AVAudioTime(sampleTime: 0, atRate: 48_000))
+        secondPipe.close()
+        enqueueStop(second, expecting: Data([0, 0xe0, 0, 0xe0, 0, 0xe0, 0, 0xe0]), completed: secondSaved)
+
+        gate.signal()
+        wait(for: [firstSaved, secondSaved], timeout: 5, enforceOrder: true)
+    }
+
     func testGapReceiptFailureStopsCaptureOnceAndKeepsReceivedFrames() throws {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let run = try RecordingRun(root: root, requested: now)
+        let run = try RecordingHandle(root: root, requested: now)
         let wav = try PCMFormat(sampleRate: 48_000, channels: 1)
         let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
         let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4))
@@ -242,7 +293,7 @@ final class AudioRecoveryTests: XCTestCase {
         let queue = DispatchQueue(label: "com.clearvoice.recorder.tap-receipt.test")
         let failed = expectation(description: "receipt failure notified the controller")
         failed.assertForOverFulfill = true
-        let directory = run.session.directory
+        let directory = run.withRun { $0.session.directory }
         let pipe = CapturePipe(queue: queue, run: run, format: wav, onProgress: { _, _ in }, onFailure: { error in
             XCTAssertNil(error as? PCMFileError)
             failed.fulfill()
@@ -253,7 +304,7 @@ final class AudioRecoveryTests: XCTestCase {
         let savedDirectory = root.appendingPathComponent("before-gap", isDirectory: true)
         let blocker = URL(fileURLWithPath: directory.path, isDirectory: false)
         try queue.sync {
-            XCTAssertNil(run.failure)
+            XCTAssertNil(run.withRun { $0.failure })
             // The open PCM descriptor remains valid while the receipt path is unavailable.
             try manager.moveItem(at: directory, to: savedDirectory)
             try Data([0]).write(to: blocker, options: .withoutOverwriting)
@@ -264,11 +315,14 @@ final class AudioRecoveryTests: XCTestCase {
         pipe.receive(buffer, at: AVAudioTime(sampleTime: 12, atRate: 48_000))
 
         try queue.sync {
-            XCTAssertNotNil(run.failure)
+            XCTAssertNotNil(run.withRun { $0.failure })
             try manager.removeItem(at: blocker)
             try manager.moveItem(at: savedDirectory, to: directory)
-            let stopped = run.stop(requested: now, captureEnded: now, failureMessage: nil)
-            XCTAssertEqual(stopped, run.stop(requested: now, captureEnded: now, failureMessage: nil))
+            let (stopped, repeated) = run.withRun { run in
+                let stopped = run.stop(requested: now, captureEnded: now, failureMessage: nil)
+                return (stopped, run.stop(requested: now, captureEnded: now, failureMessage: nil))
+            }
+            XCTAssertEqual(stopped, repeated)
             XCTAssertEqual(stopped.state, "partial")
             XCTAssertEqual(stopped.events.filter { $0.kind == "input_gap" }.count, 1)
             XCTAssertEqual(stopped.events.filter { $0.kind == "write_failed" }.count, 1)
