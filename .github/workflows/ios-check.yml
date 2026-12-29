@@ -1,0 +1,53 @@
+name: iOS 模拟器编译与测试
+
+"on": workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    name: 构建 AntiJamRecorder 并运行 XCTest
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: 获取仓库源码
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: 显示 Xcode 版本和可用模拟器
+        shell: bash
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: 编译并打包 iOS 模拟器 App
+        shell: bash
+        run: |
+          derived_data="$RUNNER_TEMP/anti-jam-recorder-build"
+          xcodebuild \
+            -project AntiJamRecorder.xcodeproj \
+            -scheme AntiJamRecorder \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$derived_data" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+          app_path="$derived_data/Build/Products/Debug-iphonesimulator/AntiJamRecorder.app"
+          test -d "$app_path"
+          ditto -c -k --keepParent "$app_path" "$RUNNER_TEMP/AntiJamRecorder-iOS-Simulator.zip"
+
+      - name: 运行 iPhone 模拟器测试
+        shell: bash
+        run: bash Tools/check-mac.sh
+
+      - name: 保存模拟器 App ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/AntiJamRecorder-iOS-Simulator.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 1

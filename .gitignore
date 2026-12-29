@@ -1,0 +1,44 @@
+# macOS and Xcode user files
+.DS_Store
+._*
+*.xcuserstate
+xcuserdata/
+
+# Xcode and Swift build output
+DerivedData/
+build/
+.build/
+*.xcresult/
+*.xcarchive/
+*.app/
+*.ipa
+
+# Local settings, signing credentials and keys
+.env
+.env.*
+Local.xcconfig
+*.local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.pfx
+*.p8
+*.cer
+*.crt
+*.key
+*.pem
+
+# Local recordings and evidence exports
+*.wav
+*.wav.partial
+*.caf
+*.m4a
+*.aac
+*.mp3
+*.aif
+*.aiff
+*.flac
+*.zip
+session.json
+evidence.json
+怎样核验.txt

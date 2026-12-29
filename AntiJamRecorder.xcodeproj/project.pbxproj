@@ -1,0 +1,595 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08F3AD287613F7B20011DC66 = {
+			isa = PBXBuildFile;
+			fileRef = 3F6DAFC01F4B30588C06A4D9;
+		};
+		13B2932FF1C593E51CCEB0DA = {
+			isa = PBXBuildFile;
+			fileRef = C5942D55B7B2194EF6A19808;
+		};
+		14E22E35C6A7DD13150E1C62 = {
+			isa = PBXBuildFile;
+			fileRef = 7E0130C176CCAD81A7519C7B;
+		};
+		3315BEF4C9714A8C27A7D5C4 = {
+			isa = PBXBuildFile;
+			fileRef = AA056FEE3A8BEAA9323D1065;
+		};
+		41960C14D60294BC0524C03A = {
+			isa = PBXBuildFile;
+			fileRef = 83A6BA1003A4355BB07BEE4D;
+		};
+		66CACB921BB358A0C6FE34FF = {
+			isa = PBXBuildFile;
+			fileRef = 170A9D442EE320D7EBBC36ED;
+		};
+		707BEC248C5351A1338ABDD4 = {
+			isa = PBXBuildFile;
+			fileRef = C1733BE6CC548F26CA572A01;
+		};
+		823CFE5515DE0F924D7B7CE9 = {
+			isa = PBXBuildFile;
+			fileRef = A6B9DA0F7C19EC933E30826A;
+		};
+		8A5D64EEB3DBCFFB55F4798D = {
+			isa = PBXBuildFile;
+			fileRef = 8DA3CA70826306273A5D7998;
+		};
+		99702CD26DF4939EFBE76282 = {
+			isa = PBXBuildFile;
+			fileRef = 74B1F4DC4FD96E2068D941D6;
+		};
+		A262C753D6DC9EF67230F6AF = {
+			isa = PBXBuildFile;
+			fileRef = A64D2416F7FCB9621EE6B77C;
+		};
+		C3C99F082A3D98F0D460194C = {
+			isa = PBXBuildFile;
+			fileRef = 9CA3AF8343203575D3ED70F5;
+		};
+		C61BAA0FF01D0FE29EA0013C = {
+			isa = PBXBuildFile;
+			fileRef = B0CAE9DBF08723A33CE40815;
+		};
+		DA110AEA68BDC01F3E4B5A55 = {
+			isa = PBXBuildFile;
+			fileRef = 0B48B026BD949285DEF5F626;
+		};
+		E4FC721BAC7CB1EEC4F38D39 = {
+			isa = PBXBuildFile;
+			fileRef = 3AD26BB3016A57D276E10FA4;
+		};
+		EC80790593303FA9A45B1B9A = {
+			isa = PBXBuildFile;
+			fileRef = C19BA6B8D67E78F8411D45B6;
+		};
+		F1703C4F115CF76D413969C1 = {
+			isa = PBXBuildFile;
+			fileRef = 8687CF83D05F911FC843AFD9;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		405594BED670DD8D43CADCA9 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ADB2AA02C9675216F965B0D4;
+			proxyType = 1;
+			remoteGlobalIDString = E617B5DCA5A329CEB12DDA84;
+			remoteInfo = AntiJamRecorder;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B48B026BD949285DEF5F626 /* AntiJamRecorderApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AntiJamRecorderApp.swift;
+			sourceTree = "<group>";
+		};
+		170A9D442EE320D7EBBC36ED /* RecordingPlayback.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecordingPlayback.swift;
+			sourceTree = "<group>";
+		};
+		28EF26AF73E9A1FA0918CF46 /* AntiJamRecorder.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = AntiJamRecorder.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3AD26BB3016A57D276E10FA4 /* RecorderController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecorderController.swift;
+			sourceTree = "<group>";
+		};
+		3F6DAFC01F4B30588C06A4D9 /* EvidenceStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EvidenceStore.swift;
+			sourceTree = "<group>";
+		};
+		4BD12C60B5C30E9B7BC1A883 /* AntiJamRecorderTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = AntiJamRecorderTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		74B1F4DC4FD96E2068D941D6 /* RecorderHome.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecorderHome.swift;
+			sourceTree = "<group>";
+		};
+		7E0130C176CCAD81A7519C7B /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		83A6BA1003A4355BB07BEE4D /* SpeechPreviewTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SpeechPreviewTests.swift;
+			sourceTree = "<group>";
+		};
+		8687CF83D05F911FC843AFD9 /* PCMFile.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PCMFile.swift;
+			sourceTree = "<group>";
+		};
+		8DA3CA70826306273A5D7998 /* SpeechPreview.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SpeechPreview.swift;
+			sourceTree = "<group>";
+		};
+		9CA3AF8343203575D3ED70F5 /* AudioRecoveryTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AudioRecoveryTests.swift;
+			sourceTree = "<group>";
+		};
+		A64D2416F7FCB9621EE6B77C /* Models.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Models.swift;
+			sourceTree = "<group>";
+		};
+		A6B9DA0F7C19EC933E30826A /* RecordingLibrary.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecordingLibrary.swift;
+			sourceTree = "<group>";
+		};
+		AA056FEE3A8BEAA9323D1065 /* RecordingRun.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecordingRun.swift;
+			sourceTree = "<group>";
+		};
+		B0CAE9DBF08723A33CE40815 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		C1733BE6CC548F26CA572A01 /* CapturePipe.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CapturePipe.swift;
+			sourceTree = "<group>";
+		};
+		C19BA6B8D67E78F8411D45B6 /* EvidenceStoreTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EvidenceStoreTests.swift;
+			sourceTree = "<group>";
+		};
+		C5942D55B7B2194EF6A19808 /* RecordingRecovery.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecordingRecovery.swift;
+			sourceTree = "<group>";
+		};
+		CA029650853C7DDA3EFE477F /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7C6DA9E96CD10FF32E13CDD1 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B67078DED6BE1B1A68869972 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		09C58B7302EDA1DA079F4969 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				28EF26AF73E9A1FA0918CF46,
+				4BD12C60B5C30E9B7BC1A883,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		09FFEA05927CEF72B1E0288F /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				C1733BE6CC548F26CA572A01,
+				8687CF83D05F911FC843AFD9,
+				3AD26BB3016A57D276E10FA4,
+				C5942D55B7B2194EF6A19808,
+				AA056FEE3A8BEAA9323D1065,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		368260ACA3A54D8C415DDD27 /* Recorder */ = {
+			isa = PBXGroup;
+			children = (
+				F306E2026E585D5D38EAA230,
+				09FFEA05927CEF72B1E0288F,
+				B59850D77F7B595B9DFD6EF1,
+				46686705059C1FC5A93ADF49,
+				B0CAE9DBF08723A33CE40815,
+				7E0130C176CCAD81A7519C7B,
+				CA029650853C7DDA3EFE477F,
+			);
+			path = Recorder;
+			sourceTree = "<group>";
+		};
+		46686705059C1FC5A93ADF49 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				0B48B026BD949285DEF5F626,
+				74B1F4DC4FD96E2068D941D6,
+				A6B9DA0F7C19EC933E30826A,
+				170A9D442EE320D7EBBC36ED,
+				8DA3CA70826306273A5D7998,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		733B1EDD9DD8560C1E99092F = {
+			isa = PBXGroup;
+			children = (
+				368260ACA3A54D8C415DDD27,
+				85F7825F6468283F20A0423F,
+				09C58B7302EDA1DA079F4969,
+			);
+			sourceTree = "<group>";
+		};
+		85F7825F6468283F20A0423F /* RecorderTests */ = {
+			isa = PBXGroup;
+			children = (
+				9CA3AF8343203575D3ED70F5,
+				C19BA6B8D67E78F8411D45B6,
+				83A6BA1003A4355BB07BEE4D,
+			);
+			path = RecorderTests;
+			sourceTree = "<group>";
+		};
+		B59850D77F7B595B9DFD6EF1 /* Evidence */ = {
+			isa = PBXGroup;
+			children = (
+				3F6DAFC01F4B30588C06A4D9,
+			);
+			path = Evidence;
+			sourceTree = "<group>";
+		};
+		F306E2026E585D5D38EAA230 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A64D2416F7FCB9621EE6B77C,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BAA71894C1BCAF77A24BAF43 /* AntiJamRecorderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A858D9C05A510953290577DA;
+			buildPhases = (
+				55F2B98794FFB85652D0D03F,
+				B67078DED6BE1B1A68869972,
+				66347F8807D4DCF05AA248C4,
+			);
+			buildRules = ();
+			dependencies = (
+				134EFE4639D911F94064A133,
+			);
+			name = AntiJamRecorderTests;
+			productName = AntiJamRecorderTests;
+			productReference = 4BD12C60B5C30E9B7BC1A883;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E617B5DCA5A329CEB12DDA84 /* AntiJamRecorder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4550B4DFD21111836B71A3B0;
+			buildPhases = (
+				F4DCB6B58A75DCA34026CF22,
+				7C6DA9E96CD10FF32E13CDD1,
+				BD5FCAF1CB569659FCE8724D,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = AntiJamRecorder;
+			productName = AntiJamRecorder;
+			productReference = 28EF26AF73E9A1FA0918CF46;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ADB2AA02C9675216F965B0D4 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E617B5DCA5A329CEB12DDA84 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					BAA71894C1BCAF77A24BAF43 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E617B5DCA5A329CEB12DDA84;
+					};
+				};
+			};
+			buildConfigurationList = B096892054013173296C505E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 733B1EDD9DD8560C1E99092F;
+			productRefGroup = 09C58B7302EDA1DA079F4969;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E617B5DCA5A329CEB12DDA84,
+				BAA71894C1BCAF77A24BAF43,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		66347F8807D4DCF05AA248C4 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD5FCAF1CB569659FCE8724D = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C61BAA0FF01D0FE29EA0013C,
+				14E22E35C6A7DD13150E1C62,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		55F2B98794FFB85652D0D03F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3C99F082A3D98F0D460194C,
+				EC80790593303FA9A45B1B9A,
+				41960C14D60294BC0524C03A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4DCB6B58A75DCA34026CF22 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A262C753D6DC9EF67230F6AF,
+				707BEC248C5351A1338ABDD4,
+				F1703C4F115CF76D413969C1,
+				E4FC721BAC7CB1EEC4F38D39,
+				13B2932FF1C593E51CCEB0DA,
+				3315BEF4C9714A8C27A7D5C4,
+				08F3AD287613F7B20011DC66,
+				DA110AEA68BDC01F3E4B5A55,
+				99702CD26DF4939EFBE76282,
+				823CFE5515DE0F924D7B7CE9,
+				66CACB921BB358A0C6FE34FF,
+				8A5D64EEB3DBCFFB55F4798D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		134EFE4639D911F94064A133 = {
+			isa = PBXTargetDependency;
+			target = E617B5DCA5A329CEB12DDA84;
+			targetProxy = 405594BED670DD8D43CADCA9;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2CB76E11CE4DB98081A4E22A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Recorder/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clearvoice.recorder.iospreview;
+				PRODUCT_MODULE_NAME = AntiJamRecorder;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Debug;
+		};
+		2E4FC3A235888A6F508E573F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clearvoice.recorder.iospreview.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AntiJamRecorder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AntiJamRecorder";
+			};
+			name = Debug;
+		};
+		318B8C8A77FC263F4CBA6DF7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.3;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		6BEF74763525C68FC0B17FAC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clearvoice.recorder.iospreview.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AntiJamRecorder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AntiJamRecorder";
+			};
+			name = Release;
+		};
+		6EDA31934D64AA8BE177A74B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Recorder/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clearvoice.recorder.iospreview;
+				PRODUCT_MODULE_NAME = AntiJamRecorder;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Release;
+		};
+		BBD8397C79DC52C55064E0E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.3;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4550B4DFD21111836B71A3B0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2CB76E11CE4DB98081A4E22A,
+				6EDA31934D64AA8BE177A74B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A858D9C05A510953290577DA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E4FC3A235888A6F508E573F,
+				6BEF74763525C68FC0B17FAC,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B096892054013173296C505E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBD8397C79DC52C55064E0E0,
+				318B8C8A77FC263F4CBA6DF7,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = ADB2AA02C9675216F965B0D4;
+}
