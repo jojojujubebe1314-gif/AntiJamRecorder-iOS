@@ -252,7 +252,12 @@ final class AudioRecoveryTests: XCTestCase {
                 XCTAssertEqual(receipt.state, "complete")
                 XCTAssertEqual(receipt.segments.map(\.frames), [4])
                 if let segment = receipt.segments.first {
-                    XCTAssertEqual(try Data(contentsOf: receipt.url(for: segment)).dropFirst(44), payload)
+                    do {
+                        let wav = try Data(contentsOf: receipt.url(for: segment))
+                        XCTAssertEqual(wav.dropFirst(44), payload)
+                    } catch {
+                        XCTFail("Could not read captured audio for recording \(run.id): \(error)")
+                    }
                 }
             }
         }
