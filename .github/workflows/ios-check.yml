@@ -51,3 +51,60 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 1
+
+      - name: 编译并验证未签名真机 IPA
+        shell: bash
+        run: |
+          derived_data="$RUNNER_TEMP/anti-jam-recorder-device"
+          xcodebuild \
+            -project AntiJamRecorder.xcodeproj \
+            -scheme AntiJamRecorder \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$derived_data" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY= \
+            build
+
+          payload="$RUNNER_TEMP/anti-jam-recorder-ipa/Payload"
+          app_path="$payload/AntiJamRecorder.app"
+          mkdir -p "$payload"
+          ditto "$derived_data/Build/Products/Release-iphoneos/AntiJamRecorder.app" "$app_path"
+
+          info_plist="$app_path/Info.plist"
+          plutil -lint "$info_plist"
+          test "$(plutil -extract CFBundlePackageType raw -o - "$info_plist")" = APPL
+          test "$(plutil -extract CFBundleSupportedPlatforms.0 raw -o - "$info_plist")" = iPhoneOS
+          executable_name="$(plutil -extract CFBundleExecutable raw -o - "$info_plist")"
+          test "$executable_name" = AntiJamRecorder
+          executable="$app_path/$executable_name"
+          test -x "$executable"
+          test "$(xcrun lipo -archs "$executable")" = arm64
+          platform="$(xcrun vtool -show-build "$executable" | awk '$1 == "platform" { print $2 }')"
+          test "$platform" = IOS
+
+          signature_commands="$(xcrun otool -l "$executable" | awk '$1 == "cmd" && $2 == "LC_CODE_SIGNATURE" { print $2 }')"
+          signing_files="$(find "$app_path" \( -name embedded.mobileprovision -o -name _CodeSignature \) -print -quit)"
+          if [[ -n "$signature_commands" || -n "$signing_files" ]]; then
+            echo '真机构建包含意外的签名或描述文件。' >&2
+            exit 1
+          fi
+
+          ipa_path="$RUNNER_TEMP/AntiJamRecorder-iOS-Unsigned.ipa"
+          ditto -c -k --norsrc --keepParent "$payload" "$ipa_path"
+          unzip -tq "$ipa_path"
+          archive_entries="$(unzip -Z1 "$ipa_path")"
+          grep -Fxq 'Payload/AntiJamRecorder.app/Info.plist' <<< "$archive_entries"
+          grep -Fxq "Payload/AntiJamRecorder.app/$executable_name" <<< "$archive_entries"
+          printf 'Verified unsigned iOS arm64 IPA: %s\n' "$ipa_path"
+
+      - name: 保存未签名真机 IPA
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/AntiJamRecorder-iOS-Unsigned.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
